@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/images/titleBarlogo.png">
+    <title>Brandace Admin — Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- FIREBASE ADMIN LOGIN VIEW -->
+    <main id="loginView" class="auth-screen">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <img src="/images/logo2.png" alt="Brandace" class="auth-logo">
+                <span class="auth-pill">Admin Portal</span>
+            </div>
+            <h1>Welcome back</h1>
+            <p class="auth-sub">Sign in with your authorized Brandace admin credentials to manage bookings and site content.</p>
+
+            <form id="adminLoginForm" class="auth-form">
+                <div class="field-group">
+                    <label for="adminEmail">Admin Email</label>
+                    <input type="email" id="adminEmail" required placeholder="admin@brandace.com" autocomplete="email">
+                </div>
+
+                <div class="field-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" required placeholder="••••••••" autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="btn-primary btn-full" id="loginSubmitBtn">
+                    <span>Sign In to Dashboard</span>
+                </button>
+            </form>
+
+            <a href="index.html" class="back-site-link">← Back to Brandace website</a>
+        </div>
+    </main>
+
+    <!-- AUTHENTICATED DASHBOARD VIEW -->
+    <div id="dashboardView" class="dashboard-shell is-hidden">
+        <aside class="sidebar" id="adminSidebar">
+            <div class="sidebar-top">
+                <img src="/images/footerLogo.png" alt="Brandace" class="sidebar-logo">
+                <button class="sidebar-close-btn" id="closeSidebarBtn" aria-label="Close sidebar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-tab is-active" data-panel="bookingsPanel">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Bookings & Leads</span>
+                    <span class="nav-badge" id="newBookingsBadge">0</span>
+                </button>
+                <button class="nav-tab" data-panel="supportPanel">
+                    <i class="fa-solid fa-headset"></i>
+                    <span>Support Tickets</span>
+                    <span class="nav-badge" id="openSupportBadge">0</span>
+                </button>
+               <button class="nav-tab" data-panel="clientsPanel">
+                    <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+                    <span>Clients</span>
+                </button>
+                <button class="nav-tab" data-panel="portfolioPanel">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Portfolio</span>
+                </button>
+                <button class="nav-tab" data-panel="reviewsPanel">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Client Reviews</span>
+                </button>
+                <button class="nav-tab" data-panel="faqsPanel">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>FAQs</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="admin-user-chip">
+                    <div class="admin-avatar"><i class="fa-solid fa-user-shield"></i></div>
+                    <div class="admin-meta">
+                        <span class="admin-role">Administrator</span>
+                        <span class="admin-email-text" id="loggedAdminEmail">admin@brandace.com</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="btn-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" id="openSidebarBtn" aria-label="Open menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h2 id="panelTitle">Bookings & Project Leads</h2>
+                        <p id="panelSubtitle">Track incoming inquiries, update project status, and review client details.</p>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn-outline" id="refreshAllBtn">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>Refresh</span>
+                    </button>
+                    <a href="index.html" target="_blank" class="btn-primary">
+                        <span>View Live Site</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- KPI METRICS BAR -->
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Total Bookings</span>
+                    <strong class="metric-value" id="statTotalBookings">0</strong>
+                </div>
+                <div class="metric-card accent-burgundy">
+                    <span class="metric-label">New Inquiries</span>
+                    <strong class="metric-value" id="statNewBookings">0</strong>
+                </div>
+                <div class="metric-card accent-teal">
+                    <span class="metric-label">Portfolio Items</span>
+                    <strong class="metric-value" id="statPortfolioCount">0</strong>
+                </div>
+                <div class="metric-card accent-gold">
+                    <span class="metric-label">Reviews & FAQs</span>
+                    <strong class="metric-value" id="statContentCount">0</strong>
+                </div>
+            </section>
+
+            <!-- 1. BOOKINGS PANEL -->
+            <section id="bookingsPanel" class="content-panel is-active">
+                <div class="card-box">
+                    <div class="card-box-header">
+                        <h3>Incoming Project Bookings</h3>
+                        <select id="bookingStatusFilter" class="filter-select">
+                            <option value="ALL">All Statuses</option>
+                            <option value="New">New</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Archived">Archived</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <div style="position: relative; flex: 1; min-width: 250px;">
+                <input
+                type="text"
+                id="bookingSearchInput"
+                placeholder="Search by client name, email, service, or date..."
+                style="width: 100%; padding: 8px 34px 8px 12px; border-radius: 6px; border: 1px solid #ddd; font-size: 14px;"
+                />
+                <button
+                type="button"
+                id="clearBookingSearchBtn"
+                title="Clear search"
+                style="display: none; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #888; cursor: pointer; font-size: 14px;"
+                >
+                &times;
+                </button>
+            </div>
+
+            <!-- Your existing <select id="bookingStatusFilter"> stays right here -->
+            </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Contact Info</th>
+                                    <th>Service</th>
+                                    <th>Submitted</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody">
+                                <tr><td colspan="6" class="empty-cell">Loading bookings...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. SUPPORT TICKETS PANEL -->
+            <section id="supportPanel" class="content-panel">
+                <div class="card-box">
+                    <div class="card-box-header">
+                        <h3>Support Messages</h3>
+                    </div>
+                    <div id="supportTicketsList" class="cards-stack">
+                        <p class="empty-cell">Loading support tickets...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2B. CLIENTS CMS PANEL -->
+            <section id="clientsPanel" class="content-panel">
+                <div class="split-cms-grid">
+                    <div class="card-box">
+                        <h3>Upload Client Logo</h3>
+                        <form id="uploadClientForm" class="cms-form">
+                            <div class="field-group">
+                                <label for="clientName">Client / Brand Name</label>
+                                <input type="text" id="clientName" name="name" required placeholder="e.g. Ventrya">
+                            </div>
+                            <div class="field-group">
+                                <label for="clientWebsite">Website URL (Optional)</label>
+                                <input type="url" id="clientWebsite" name="websiteUrl" placeholder="https://example.com">
+                            </div>
+                            <div class="field-group">
+                                <label for="clientLogo">Logo Image</label>
+                                <input type="file" id="clientLogo" name="logo" accept="image/*" required>
+                                <div class="logo-preview-wrap is-hidden" id="clientLogoPreviewWrap">
+                                    <img id="clientLogoPreviewImg" src="" alt="Selected client logo preview">
+                                    <div class="logo-preview-meta">
+                                        <span id="clientLogoFileName">No file selected</span>
+                                        <button type="button" id="clearClientLogoBtn" class="logo-preview-clear">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary btn-full">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>Save Client Logo</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card-box">
+                        <h3>Published Clients</h3>
+                        <div id="adminClientsList" class="cards-stack">
+                            <p class="empty-cell">Loading clients...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- 3. PORTFOLIO CMS PANEL -->
+            <section id="portfolioPanel" class="content-panel">
+                <div class="split-cms-grid">
+                    <div class="cms-left-stack">
+                        <div class="card-box">
+                            <h3>Create New Category</h3>
+                            <form id="categoryCreateForm" class="cms-form">
+                                <div class="field-group">
+                                    <label for="newCategoryName">Category Name</label>
+                                    <input type="text" id="newCategoryName" required placeholder="e.g. Motion Design, Packaging">
+                                </div>
+                                <button type="submit" class="btn-outline btn-full">
+                                    <i class="fa-solid fa-folder-plus"></i>
+                                    <span>Create Category</span>
+                                </button>
+                            </form>
+                            <div id="adminCategoriesChips" class="category-chips-list"></div>
+                        </div>
+
+                        <div class="card-box">
+                            <h3>Upload New Portfolio Project</h3>
+                            <form id="portfolioUploadForm" class="cms-form">
+                                <div class="field-group">
+                                    <label for="projTitle">Project Title</label>
+                                    <input type="text" id="projTitle" required placeholder="e.g. Fintech Mobile Banking App">
+                                </div>
+                                <div class="field-group">
+                                    <label for="projTagline">Short Tagline</label>
+                                    <input type="text" id="projTagline" required placeholder="e.g. UI/UX, Design System & Prototyping">
+                                </div>
+                                <div class="field-group">
+                                    <label for="projCategory">Category</label>
+                                    <select id="projCategory" required>
+                                        <option value="Brand Identity">Brand Identity</option>
+                                        <option value="Graphic Design">Graphic Design</option>
+                                        <option value="UI/UX">UI/UX</option>
+                                        <option value="Web Design">Web Design</option>
+                                        <option value="Mobile App">Mobile App</option>
+                                    </select>
+                                </div>
+                                <div class="field-group">
+                                    <label for="projUrl">Live / Case Study URL (Optional)</label>
+                                    <input type="url" id="projUrl" placeholder="https://...">
+                                </div>
+                                <div class="field-group">
+                                    <label for="projImage">Cover Image</label>
+                                    <input type="file" id="projImage" accept="image/*" required>
+                                    <div class="logo-preview-wrap is-hidden" id="projImagePreviewWrap">
+                                        <img id="projImagePreviewImg" src="" alt="Selected portfolio cover preview">
+                                        <div class="logo-preview-meta">
+                                            <span id="projImageFileName">No file selected</span>
+                                            <button type="button" id="clearProjImageBtn" class="logo-preview-clear">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary btn-full">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Publish to Portfolio</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card-box">
+                        <h3>Published Portfolio Projects</h3>
+                        <div id="adminPortfolioGrid" class="cms-items-grid">
+                            <p class="empty-cell">Loading portfolio...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. REVIEWS CMS PANEL -->
+            <section id="reviewsPanel" class="content-panel">
+                <div class="split-cms-grid">
+                    <div class="card-box">
+                        <h3>Add Client Testimonial</h3>
+                        <form id="reviewUploadForm" class="cms-form">
+                            <div class="field-group">
+                                <label for="revAuthorName">Client Name</label>
+                                <input type="text" id="revAuthorName" required placeholder="e.g. Chinedu A.">
+                            </div>
+                            <div class="field-group">
+                                <label for="revAuthorRole">Role / Company</label>
+                                <input type="text" id="revAuthorRole" required placeholder="e.g. CEO, Paystack Partner">
+                            </div>
+                            <div class="field-group">
+                                <label for="revQuote">Testimonial Quote</label>
+                                <textarea id="revQuote" rows="4" required placeholder="Write client feedback..."></textarea>
+                            </div>
+                            <div class="field-group">
+                                <label for="revAvatar">Client Photo</label>
+                                <input type="file" id="revAvatar" accept="image/*" required>
+                                <div class="logo-preview-wrap is-hidden" id="revAvatarPreviewWrap">
+                                    <img id="revAvatarPreviewImg" src="" alt="Selected client photo preview" class="stack-avatar">
+                                    <div class="logo-preview-meta">
+                                        <span id="revAvatarFileName">No file selected</span>
+                                        <button type="button" id="clearRevAvatarBtn" class="logo-preview-clear">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary btn-full">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Publish Review</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card-box">
+                        <h3>Live Marquee Reviews</h3>
+                        <div id="adminReviewsList" class="cards-stack">
+                            <p class="empty-cell">Loading reviews...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. FAQS CMS PANEL -->
+            <section id="faqsPanel" class="content-panel">
+                <div class="split-cms-grid">
+                    <div class="card-box">
+                        <h3>Add Frequently Asked Question</h3>
+                        <form id="faqCreateForm" class="cms-form">
+                            <div class="field-group">
+                                <label for="faqQuestion">Question</label>
+                                <input type="text" id="faqQuestion" required placeholder="e.g. Do you build custom full-stack apps?">
+                            </div>
+                            <div class="field-group">
+                                <label for="faqAnswer">Answer</label>
+                                <textarea id="faqAnswer" rows="4" required placeholder="Provide a clear, concise answer..."></textarea>
+                            </div>
+                            <div class="field-group">
+                                <label for="faqOrder">Display Order (0 = first)</label>
+                                <input type="number" id="faqOrder" value="0" min="0">
+                            </div>
+                            <button type="submit" class="btn-primary btn-full">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Add FAQ</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card-box">
+                        <h3>Published FAQs</h3>
+                        <div id="adminFaqsList" class="cards-stack">
+                            <p class="empty-cell">Loading FAQs...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRMATION MODAL -->
+    <div id="adminConfirmModal" class="admin-confirm-overlay" aria-hidden="true">
+        <div class="admin-confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+            <div class="admin-confirm-icon">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            </div>
+            <h3 id="confirmModalTitle" class="admin-confirm-title">Confirm Action</h3>
+            <p id="confirmModalMessage" class="admin-confirm-message">Are you sure you want to proceed?</p>
+            <div class="admin-confirm-actions">
+                <button type="button" id="confirmModalCancelBtn" class="btn-outline">Cancel</button>
+                <button type="button" id="confirmModalOkBtn" class="btn-danger-solid">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/images/titleBarlogo.png">
+    <title>Brandace - Where Code Meets Creativity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <img src="/images/logo2.png" alt="Brandace Logo"/>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About Us</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#process" class="nav-link">Process</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+            </ul>
+
+           <a href="#contact" class="nav-btn-desktop contact-trigger">Contact us</a>
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="hero" class="hero-container">
+        <section class="hero-content">
+            <h1 class="hero-title">
+                Bridging High-Performance Technology & Visionary Design<br>experiences.
+            </h1>
+            <p class="hero-description">
+            We craft scalable digital products, custom software, 
+            and memorable brand identities that help forward-thinking 
+            companies dominate their market.            
+            </p>
+            
+            <div class="cta-wrapper">
+                <a href="#services" id="heroCtaBtn" class="btn-talk">
+                    <span>Explore</span>
+                    <div class="arrow-circle">↗</div>
+                </a>
+                <div class="sparks">⸝⸝⸝</div>
+            </div>
+        </section>
+
+        <section class="hero-image-side">
+            <div class="image-wrapper">
+                <div class="image-bg-card">
+                    <img class="main-img" src="/images/HeroImg.png" alt="Creative representation pointing up">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section id="about" class="about-section scroll-fade">
+        <div class="about-top-grid">
+            <div class="about-text-content">
+                <div class="badge">About us</div>
+                <h2 class="section-title">Engineering Elegance into Every Pixel and Line of Code.</h2>
+                <p class="section-description">
+                    At Brandace, we don't treat technology and design as separate
+                    disciplines—we view them as two sides of the same coin. 
+                    Founded on the principle that digital products should be 
+                    as powerful under the hood as they are striking on the surface, 
+                    we bring together software engineers, product designers, 
+                    and brand strategists to build complete digital experiences.
+                    Whether you need a robust web application, 
+                    a scalable mobile platform, or a complete brand overhaul, 
+                    we engineer solutions designed for long-term growth and 
+                    immediate market impact.
+                </p>
+            </div>
+            
+            <div class="about-top-image">
+                <div class="deco-doodle">✦</div>
+                <div class="deco-arrow">➔</div>
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&auto=format&fit=crop&q=80" alt="Team looking down into camera" class="team-circle-img">
+            </div>
+        </div>
+        
+    </section>
+
+     <!-- OUR CLIENTS -->
+    <section class="clients-section scroll-fade" id="clients" aria-labelledby="clientsHeading">
+        <div class="clients-wrapper">
+            <div class="clients-header">
+                
+                <p class="clients-subtitle">
+                    Brands and founders who have trusted us.
+                </p>
+            </div>
+
+            <div class="clients-marquee" aria-label="Client logos">
+                <div class="clients-marquee-track" id="clientsTrack">
+                    <div class="client-logo-card">
+                        <span class="client-placeholder-name">Loading client partners...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-dark-section scroll-fade">
+        <div class="services-wrapper">
+            <div class="services-header">
+                <div class="badge badge-dark">What we do</div>
+                <h2 class="services-main-title">
+                    We design meaningful not<br>just quick impressions
+                </h2>
+                <div class="header-star-doodle">
+                    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M50 10 L55 38 L85 25 L62 46 L90 60 L58 58 L70 88 L48 64 L30 88 L42 58 L10 60 L38 46 L15 25 L45 38 Z" stroke-linejoin="round" stroke-linecap="round"/>
+                        <circle cx="50" cy="48" r="3" fill="currentColor"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="card-glow-layer"></div>
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="service-card-title">Brand Identity Design</h3>
+                    <p class="service-card-text">
+                        We build comprehensive brand systems—from distinctive logo marks and visual guidelines to typography choices and color palettes—ensuring your business communicates authority and stands out in a crowded market.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-glow-layer"></div>
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-bezier-curve"></i>
+                    </div>
+                    <h3 class="service-card-title">Graphic Design</h3>
+                    <p class="service-card-text">
+                        From high-converting promotional assets, social media kits, and pitch decks to print collateral like flyers and banners, we craft sharp visual communications that capture attention and drive action.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-glow-layer"></div>
+                    <div class="service-icon-box">
+                        <i class="fa-brands fa-figma"></i>
+                    </div>
+                    <h3 class="service-card-title">UI/UX Design</h3>
+                    <p class="service-card-text">
+                        We create intuitive user journeys and sleek interfaces backed by user research, wireframing, and interactive prototyping. Our goal is to craft seamless digital experiences that keep users engaged and reduce friction.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-glow-layer"></div>
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <h3 class="service-card-title">Web Design</h3>
+                    <p class="service-card-text">
+                        We design clean, responsive, and pixel-perfect websites tailored to your brand identity. Built for speed, accessibility, and high conversions across desktop, tablet, and mobile devices.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-glow-layer"></div>
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+                    <h3 class="service-card-title">Mobile App</h3>
+                    <p class="service-card-text">
+                        We design modern, user-centric interfaces specifically optimized for iOS and Android platforms, ensuring smooth navigation, intuitive gestures, and cohesive visual hierarchy for mobile applications.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-glow-layer"></div>
+                    <div class="service-icon-box">
+                        <i class="fa-brands fa-searchengin"></i>
+                    </div>
+                    <h3 class="service-card-title">Search Engine Optimization (SEO)</h3>
+                    <p class="service-card-text">
+                        We optimize your digital footprint through technical SEO, keyword strategy, fast-loading architecture, and content structuring to ensure your brand ranks higher, attracts organic traffic, and converts visitors into clients.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process-section scroll-fade">
+        <div class="process-wrapper">
+            <div class="process-header">
+                <div class="badge">How we work</div>
+                <h2 class="process-title">Let us show you how we drive your brand to new heights</h2>
+                <div class="header-mini-doodle">〜</div>
+            </div>
+
+            <div class="process-timeline-container">
+                <svg class="timeline-svg-path" viewBox="0 0 1000 600" fill="none" stroke="#cccccc" stroke-width="2" stroke-dasharray="6 6">
+                    <path d="M700,80 Q450,150 300,280 T650,480 T250,580" />
+                </svg>
+
+                <div class="process-card card-step-1">
+                    <div class="card-pin"></div>
+                    <div class="card-step-num">01</div>
+                    <h3 class="card-step-title">Discovery & Strategy</h3>
+                    <p class="card-step-text">Uncovering the Foundation: We dive deep into your target audience, market positioning, and core business goals. Through collaborative alignment workshops, we establish project scopes, technical requirements, and a crystal-clear creative roadmap tailored to your vision.</p>
+                </div>
+
+                <div class="process-card card-step-2">
+                    <div class="card-pin"></div>
+                    <div class="card-step-num">02</div>
+                    <h3 class="card-step-title">Design & Prototyping</h3>
+                    <p class="card-step-text">Visualizing the Solution: We translate strategic insights into visual concepts, wireframes, component design systems, and interactive UI prototypes. This phase allows us to validate user journeys and test design functionality before launching into development or execution.</p>
+                </div>
+
+                <div class="process-card card-step-3">
+                    <div class="card-pin"></div>
+                    <div class="card-step-num">03</div>
+                    <h3 class="card-step-title">Engineering & Execution</h3>
+                    <p class="card-step-text">Precision Built for Performance: Design meets clean, scalable execution. Whether building custom Web & Mobile app interfaces, crafting brand identity systems, or optimizing graphics and assets, we follow rigid quality standards to ensure high performance, accessibility, and speed.</p>
+                </div>
+
+                <div class="process-card card-step-4">
+                    <div class="card-pin"></div>
+                    <div class="card-step-num">04</div>
+                    <h3 class="card-step-title">Launch & Optimization</h3>
+                    <p class="card-step-text">Deployment & Continuous Growth: We manage the final deployment and delivery of your brand and product assets. Once live, we track initial performance metrics, run technical optimizations, and refine elements iteratively to ensure sustained market impact.</p>
+                </div>
+
+                <div class="timeline-footer-note">
+                    <span class="doodle-curve">➔</span> Ready to be delivered!
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <section id="portfolio" class="portfolio-section scroll-fade">
+        <div class="portfolio-wrapper">
+            <div class="portfolio-header">
+                <div class="portfolio-header-right">
+                    <div class="badge">Portfolio</div>
+                    <h2 class="portfolio-title">Explore our most successful projects.</h2>
+                </div>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <div class="project-meta">
+                            <h3 class="project-name">Brand Identity</h3>
+                            <span class="project-tagline">Logos, Branding etc.</span>
+                        </div>
+                        <a href="#contact" class="project-arrow-btn contact-trigger" aria-label="Inquire about Brand Identity projects">↗</a>
+                    </div>
+                    <div class="project-image-frame">
+                        <img src="/images/brand.jpg" alt="Brand identity system showcase" class="project-display-img">
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <div class="project-meta">
+                            <h3 class="project-name">Graphic Design</h3>
+                            <span class="project-tagline">Flier, Cover Arts etc.</span>
+                        </div>
+                        <a href="#contact" class="project-arrow-btn contact-trigger" aria-label="Inquire about Graphic Design projects">↗</a>
+                    </div>
+                    <div class="project-image-frame">
+                        <img src="/images/graphic.jpg" alt="Graphic design promotional assets showcase" class="project-display-img">
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <div class="project-meta">
+                            <h3 class="project-name">UI/UX</h3>
+                            <span class="project-tagline">Modern & attractive web and mobile interface.</span>
+                        </div>
+                        <a href="#contact" class="project-arrow-btn contact-trigger" aria-label="Inquire about UI/UX projects">↗</a>
+                    </div>
+                    <div class="project-image-frame">
+                        <img src="/images/UI.jpg" alt="UI and UX interface design showcase" class="project-display-img">
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-footer-cta">
+            <a href="portfolio.html" class="btn-see-all">
+                <span>See all projects</span>
+                <span class="footer-btn-arrow">➔</span>
+            </a>
+        </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="reviews-section scroll-fade">
+        <div class="reviews-wrapper">
+            <div class="reviews-header">
+                <div>
+                    <div class="badge">Reviews</div>
+                    <h2 class="reviews-title">Here's what people say about our work</h2>
+                </div>
+                <p class="reviews-header-subtitle">
+                    Hover over any card to pause and read—move your cursor away to keep the stream rolling.
+                </p>
+            </div>
+
+            <div class="reviews-marquee" aria-label="Client testimonials">
+                <div class="marquee-track" id="reviewsTrack">
+                    <article class="review-card">
+                        <div class="review-card-top">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&auto=format&fit=crop&q=80" alt="John D." class="review-avatar">
+                            <div class="review-author-meta">
+                                <h4 class="author-name">John D.</h4>
+                                <span class="author-role">Project Manager</span>
+                            </div>
+                            <span class="review-quote-mark" aria-hidden="true">“</span>
+                        </div>
+                        <p class="review-quote-text">
+                            Brandace turned a rough product idea into a cohesive brand and clean interface right on schedule.
+                        </p>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-card-top">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" alt="Amaka O." class="review-avatar">
+                            <div class="review-author-meta">
+                                <h4 class="author-name">Amaka O.</h4>
+                                <span class="author-role">Product Lead</span>
+                            </div>
+                            <span class="review-quote-mark" aria-hidden="true">“</span>
+                        </div>
+                        <p class="review-quote-text">
+                            Every screen and brand asset felt intentional, fast, and aligned with where our business is heading.
+                        </p>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-card-top">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" alt="Tunde K." class="review-avatar">
+                            <div class="review-author-meta">
+                                <h4 class="author-name">Tunde K.</h4>
+                                <span class="author-role">Founder</span>
+                            </div>
+                            <span class="review-quote-mark" aria-hidden="true">“</span>
+                        </div>
+                        <p class="review-quote-text">
+                            Clear communication from discovery to launch, with zero fluff and strong attention to detail.
+                        </p>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-card-top">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80" alt="Sarah M." class="review-avatar">
+                            <div class="review-author-meta">
+                                <h4 class="author-name">Sarah M.</h4>
+                                <span class="author-role">Operations Director</span>
+                            </div>
+                            <span class="review-quote-mark" aria-hidden="true">“</span>
+                        </div>
+                        <p class="review-quote-text">
+                            Our new visual identity and web flow lifted inbound inquiries almost immediately after launch.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </div>
+        <div class="reviews-cta-wrap">
+                <button type="button" class="btn-leave-review" id="openReviewModalBtn">
+                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                    <span>Leave a Review</span>
+                </button>
+            </div>
+    </section>
+
+    <section id="contact" class="cta-section scroll-fade">
+        <div class="cta-card">
+            <h2 class="cta-title">Let's start designing your project</h2>
+            <p class="cta-subtitle">Want to see how to transform your brand into a unique style? Send us a message!</p>
+            
+            <div class="cta-button-container">
+                <button class="cta-btn contact-trigger">
+                    Contact Us
+                    <span class="btn-sparks"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq-section scroll-fade">
+        <div class="faq-container">
+            <div class="faq-header">
+                <span class="faq-tag">Have Questions?</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about our process, timelines, and deliverables.</p>
+            </div>
+
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <button class="faq-trigger">
+                        <span>What is your typical project timeline?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-inner">
+                            <p>Most core brand identity and UI/UX design projects wrap up within 4 to 6 weeks. Complex web application builds or comprehensive system structures may require 8 to 12 weeks depending on the exact engineering requirements.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-trigger">
+                        <span>Do you provide ongoing support after deployment?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-inner">
+                            <p>Yes, we offer flexible post-launch retainer options covering cloud optimization, performance audits, UX adjustments, and routine version upgrades to keep your system performing flawlessly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-trigger">
+                        <span>How does the payment structure work?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-inner">
+                            <p>We typically break project fees into balanced milestones: a 50% initial commitment deposit to reserve resource allocation, followed by 25% upon design approval, and the final 25% right before global project deployment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="modern-footer">
+        <div class="footer-container">
+            <div class="footer-matrix">
+                <div class="footer-col brand-summary">
+                    <a href="#hero" class="footer-logo">
+                        <img src="/images/footerLogo.png" alt="Brandace Footer Logo"/>
+                    </a>
+                    <p class="footer-desc">
+                    We craft scalable digital products, custom software, 
+                    and memorable brand identities that help forward-thinking 
+                    companies dominate their market.
+                    </p>
+                    <div class="footer-social-row">
+                        <a href="https://www.facebook.com/brandaceofficial" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="https://www.instagram.com/brandaceofficial" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="https://dribbble.com/brandaceofficial" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Dribbble">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.49-11.05 1-11.6 8.56"></path></svg>
+                        </a>
+                        <a href="https://www.behance.net/brandaceofficial" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Behance">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.965 14.283c0 .874.225 1.558.677 2.05.45.493 1.077.74 1.88.74.776 0 1.393-.242 1.85-.726.457-.483.686-1.163.686-2.04v-.21h-5.093v.186zm0-3.327h5.093v-.163c0-.84-.216-1.487-.647-1.94-.43-.453-1.037-.68-1.815-.68-.827 0-1.46.242-1.9.726-.442.483-.663 1.17-.663 2.057v.211zM11.517 12c0 1.41-.337 2.493-1.01 3.25-.675.757-1.701 1.135-3.08 1.135H2v-8.77h5.19c1.32 0 2.31.34 2.97 1.02.66.68.99 1.62.99 2.82c0 .193-.01.375-.033.545zm10.428.675c0 1.25-.371 2.221-1.114 2.915-.742.693-1.748 1.04-3.02 1.04-1.295 0-2.312-.355-3.053-1.063-.74-.709-1.111-1.725-1.111-3.05v-.607c0-1.34.375-2.364 1.123-3.075.75-.712 1.785-1.068 3.106-1.068 1.248 0 2.222.341 2.923 1.02.7.68 1.05 1.616 1.05 2.808v1.075h-6.19v.047c0 .708.181 1.25.542 1.624.362.373.882.56 1.56.56.887 0 1.458-.382 1.714-1.147l1.47.163zm-1.54-3.024c0-.653-.17-1.155-.507-1.505-.339-.35-.83-.525-1.476-.525-.653 0-1.147.173-1.482.519-.334.345-.513.842-.536 1.49l.005.021h3.996v-.021zM14.283 6.84h5.656v1.011h-5.656V6.84z"></path></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/company/brandaceofficial" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="col-heading">Company</h4>
+                    <ul class="col-links-list">
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#process">Process</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="col-heading">Support</h4>
+                    <ul class="col-links-list">
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#supportModal" class="support-trigger">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col contact-callout">
+                    <h4 class="col-heading">Active Hours</h4>
+                    <p class="hours-info">Monday — Friday: <br>9:00 AM – 6:00 PM</p>
+                    <p class="hours-sub">Based locally, operating worldwide.</p>
+                </div>
+            </div>
+
+            <div class="footer-sub-bar">
+                <span class="sub-text">©2026 BrandAce, All Rights Reserved.</span>
+                <div class="legal-links-group">
+                    <button type="button" class="legal-trigger" data-legal-tab="terms">Terms of Service</button>
+                    <span class="legal-separator" aria-hidden="true">•</span>
+                    <button type="button" class="legal-trigger" data-legal-tab="privacy">Privacy Policies</button>
+                </div>
+            </div>
+
+            <button id="scrollToTopBtn" class="scroll-top-btn" aria-label="Scroll to top">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-window">
+            <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="modal-header">
+                <h2>Let's build something great</h2>
+                <p>Fill out the form below and our team will get back to you within 24 hours.</p>
+            </div>
+
+            <form class="modal-form" id="contactForm">
+                <div class="form-group">
+                    <label for="formName">Full Name</label>
+                    <input type="text" id="formName" required placeholder="John Doe">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formEmail">Email Address</label>
+                        <input type="email" id="formEmail" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="formPhone">Phone Number</label>
+                        <input type="tel" id="formPhone" required placeholder="(555) 000-0000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="formService">Required Service</label>
+                    <div class="select-wrapper">
+                        <select id="formService" required>
+                            <option value="" disabled selected>Select a service...</option>
+                            <option value="brand-strategy">Brand Identity Design</option>
+                            <option value="graphic-design">Graphic Design</option>
+                            <option value="ui-ux-design">UI/UX Design</option>
+                            <option value="web-design">Web Design</option>
+                            <option value="mobile-app">Mobile Application</option>
+                            <option value="seo">Search Engine Optimization</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="form-submit-btn">Submit Request</button>
+                <a href="https://wa.me/2348029453879?text=Hi%20Brandace!%20I'm%20interested%20in%20starting%20a%20project." class="whatsapp"
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="Chat with us on WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Whatsapp</a>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- SUPPORT MODAL -->
+    <div class="modal-overlay" id="supportModal" aria-hidden="true">
+    <div class="modal-window support-modal-window">
+        <button class="modal-close-btn" id="supportModalCloseBtn" aria-label="Close support modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <div class="modal-header">
+            <h2>Contact Support</h2>
+            <p>Need help with an existing project or have a technical question? Send us a message or reach our team directly.</p>
+        </div>
+
+        <div class="support-contact-grid">
+            <a href="mailto:support@brandace.com" class="support-info-card">
+                <div class="support-info-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="support-info-text">
+                    <span class="support-info-label">Support Email</span>
+                    <span class="support-info-value">support@brandace.com</span>
+                </div>
+            </a>
+
+            <a href="tel:+2348029453879" class="support-info-card">
+                <div class="support-info-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <div class="support-info-text">
+                    <span class="support-info-label">Phone Number</span>
+                    <span class="support-info-value">+234 802 945 3879</span>
+                </div>
+            </a>
+
+            <div class="support-info-card support-info-full">
+                <div class="support-info-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="support-info-text">
+                    <span class="support-info-label">Office Address</span>
+                    <span class="support-info-value">Lekki Phase 1, Lekki, Lagos, Nigeria</span>
+                </div>
+            </div>
+        </div>
+
+        <form class="modal-form" id="supportForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="supportName">Full Name</label>
+                    <input type="text" id="supportName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="supportEmail">Email Address</label>
+                    <input type="email" id="supportEmail" required placeholder="john@example.com">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="supportMessage">Support Message</label>
+                <textarea id="supportMessage" rows="4" required placeholder="Describe your issue or question in detail..."></textarea>
+            </div>
+
+            <button type="submit" class="form-submit-btn">Send Support Message</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="legalModal" aria-hidden="true">
+    <div class="modal-window legal-modal-window">
+        <button class="modal-close-btn" id="legalModalCloseBtn" aria-label="Close legal modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <div class="modal-header legal-modal-header">
+            <h2>Legal & Policies</h2>
+            <p>Review Brandace's terms of engagement and how we handle your information.</p>
+        </div>
+
+        <div class="legal-switcher" role="tablist" aria-label="Legal documents">
+            <button type="button" class="legal-tab is-active" id="tabBtnTerms" role="tab" aria-selected="true" aria-controls="panelTerms" data-tab="terms">
+                Terms of Service
+            </button>
+            <button type="button" class="legal-tab" id="tabBtnPrivacy" role="tab" aria-selected="false" aria-controls="panelPrivacy" data-tab="privacy">
+                Privacy Policy
+            </button>
+        </div>
+
+        <div class="legal-panels">
+            <div class="legal-panel is-active" id="panelTerms" role="tabpanel" aria-labelledby="tabBtnTerms">
+                <h3>Terms of Service</h3>
+                <p class="legal-updated">Last updated: December 2026</p>
+                <p>
+                    By accessing the Brandace website or engaging Brandace for design, branding, UI/UX, or software engineering services, you agree to these terms.
+                </p>
+                <h4>1. Scope & Deliverables</h4>
+                <p>
+                    Project scope, milestones, timelines, and revisions are defined per agreement prior to work starting. Additional features or requests outside the agreed scope may require a separate quote and timeline adjustment.
+                </p>
+                <h4>2. Payments & Milestones</h4>
+                <p>
+                    Work is scheduled according to agreed milestone payments. Completed deliverables and source files transfer upon full settlement of the corresponding milestone or project balance.
+                </p>
+                <h4>3. Intellectual Property</h4>
+                <p>
+                    Upon final payment, the client receives agreed usage or ownership rights to custom final deliverables, while Brandace retains rights to pre-existing tools, frameworks, and non-confidential portfolio display unless restricted in writing.
+                </p>
+            </div>
+
+            <div class="legal-panel" id="panelPrivacy" role="tabpanel" aria-labelledby="tabBtnPrivacy">
+                <h3>Privacy Policy</h3>
+                <p class="legal-updated">Last updated: December 2026</p>
+                <p>
+                    Brandace respects your privacy and collects only the information you voluntarily provide when submitting project inquiries, support messages, or contacting our team.
+                </p>
+                <h4>1. Information We Collect</h4>
+                <p>
+                    When you fill out a form or reach out directly, we may collect your name, email address, phone number, selected service, and message details so we can respond and scope your request.
+                </p>
+                <h4>2. How We Use Information</h4>
+                <p>
+                    We use your contact details strictly to communicate about inquiries, deliver requested services, and provide client support. We do not sell your personal data to third parties.
+                </p>
+                <h4>3. Data Retention & Contact</h4>
+                <p>
+                    Inquiry and project records are kept only as long as needed for communication, operations, or legal obligations. To request updates or removal of your inquiry details, contact us via the support channel.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PUBLIC REVIEW MODAL -->
+    <div class="modal-overlay" id="reviewModal" aria-hidden="true">
+        <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+            <button type="button" class="modal-close-btn" id="reviewModalCloseBtn" aria-label="Close review modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="modal-header">
+                <h2 id="reviewModalTitle">Share Your Experience</h2>
+                <p>Worked with Brandace? Leave a testimonial and upload your photo.</p>
+            </div>
+            <form class="modal-form" id="publicReviewForm">
+                <div class="form-group">
+                    <label for="pubRevName">Your Name</label>
+                    <input type="text" id="pubRevName" required placeholder="e.g. Chinedu A.">
+                </div>
+                <div class="form-group">
+                    <label for="pubRevRole">Role / Company</label>
+                    <input type="text" id="pubRevRole" required placeholder="e.g. Founder, Studio Lekki">
+                </div>
+                <div class="form-group">
+                    <label for="pubRevQuote">Your Review</label>
+                    <textarea id="pubRevQuote" rows="4" required placeholder="Tell others about working with Brandace..." style="width:100%; background:#f7f7f7; border:1px solid #e5e5e5; border-radius:12px; padding:12px 14px; font-family:inherit; font-size:14px; color:#111; outline:none; resize:vertical;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="pubRevAvatar">Your Photo</label>
+                    <input type="file" id="pubRevAvatar" accept="image/*" required>
+                </div>
+                <button type="submit" class="form-submit-btn">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>

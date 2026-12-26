@@ -1,0 +1,10 @@
+# Environment files
+.env
+.env.*
+
+# Service account and private keys
+*firebase-service-account*.json
+*.pem
+*.key
+
+node_modules
